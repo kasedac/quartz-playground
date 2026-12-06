@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+extends: default
+configuration:
+  pageTitle: Quartz Playground
+  locale: ja-JP
+  baseUrl: quartz-playground.pages.dev
+plugins:
+  - source: "@quartz-community/created-modified-date"
+    options:
+      defaultDateType: created
+  - source: "./plugins/content-meta"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 20
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+  - source: "@quartz-community/explorer"
+    layout:
+      display: desktop-only
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/kasedac
+        "X(Twitter):": https://x.com/kasedac/
+        Discord Community: null
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+    options:
+      title: 最新記事
+      limit: 5
+      showTags: true
+    layout:
+      position: afterBody
+      priority: 50
+      condition: is-index
